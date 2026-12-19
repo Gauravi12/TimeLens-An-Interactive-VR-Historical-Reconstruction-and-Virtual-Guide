@@ -1,0 +1,33 @@
+"""
+Master architectural dimensions of the Taj Mahal complex in metres.
+Matches Unity's TajLayout.cs (ground level y = 0).
+"""
+import math
+
+PLINTH_HALF = 50.0
+PLINTH_TOP = 2.0
+FACADE_HALF = 28.0
+FACADE_WIDTH = 32.0
+WALL_HEIGHT = 32.0
+WALL_TOP = PLINTH_TOP + WALL_HEIGHT
+CHAMFER_WIDTH = 16.97
+CHAMFER_DIST = 31.11
+
+HALL_RADIUS = 14.5
+HALL_HEIGHT = 22.0
+HALL_WALL_THICKNESS = 1.2
+GALLERY_HEIGHT = 7.0
+DOME_INTERIOR_BASE = 31.0
+TUNNEL_DEPTH = 13.6
+
+ROOF_Y = 34.5
+DRUM_TOP = 40.8
+DOME_HEIGHT = 26.3
+
+GATE_Z = -190.0
+GARDEN_SOUTH = -178.0
+GARDEN_NORTH = -20.0
+RIVER_Z = 175.0
+
+HALL_APOTHEM = HALL_RADIUS * math.cos(math.pi / 8.0)
+CHAMFER_ANGLE = math.pi / 4.0

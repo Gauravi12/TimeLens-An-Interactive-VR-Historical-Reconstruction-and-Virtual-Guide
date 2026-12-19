@@ -1,0 +1,113 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/controllers/player_rig.gd" id="1_rig"]
+[ext_resource type="Script" path="res://scripts/interactions/vr_teleporter.gd" id="2_tele"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.35
+height = 1.75
+
+[sub_resource type="BoxMesh" id="BoxMesh_ctrl"]
+size = Vector3(0.05, 0.04, 0.14)
+
+[sub_resource type="StandardMaterial3D" id="StdMat_ctrl"]
+albedo_color = Color(0.18, 0.2, 0.24, 1)
+roughness = 0.5
+
+[sub_resource type="ViewportTexture" id="ViewportTex_vrhud"]
+viewport_path = NodePath("XROrigin3D/XRCamera3D/VRHudPivot/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StdMat_vrhud"]
+resource_local_to_scene = true
+transparency = 1
+shading_mode = 0
+albedo_texture = SubResource("ViewportTex_vrhud")
+
+[sub_resource type="QuadMesh" id="QuadMesh_vrhud"]
+size = Vector2(1.15, 0.28)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_vrbg"]
+bg_color = Color(0.05, 0.05, 0.07, 0.78)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="PlayerRig" type="CharacterBody3D"]
+script = ExtResource("1_rig")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="DesktopCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
+current = true
+fov = 66.0
+near = 0.05
+far = 3000.0
+
+[node name="XROrigin3D" type="XROrigin3D" parent="."]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D"]
+near = 0.05
+far = 3000.0
+
+[node name="VRHudPivot" type="Node3D" parent="XROrigin3D/XRCamera3D"]
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 0, -0.42, -1.55)
+visible = false
+
+[node name="SubViewport" type="SubViewport" parent="XROrigin3D/XRCamera3D/VRHudPivot"]
+transparent_bg = true
+size = Vector2i(1024, 256)
+render_target_update_mode = 4
+
+[node name="Panel" type="PanelContainer" parent="XROrigin3D/XRCamera3D/VRHudPivot/SubViewport"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBox_vrbg")
+
+[node name="VBox" type="VBoxContainer" parent="XROrigin3D/XRCamera3D/VRHudPivot/SubViewport/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="VRTitle" type="Label" parent="XROrigin3D/XRCamera3D/VRHudPivot/SubViewport/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.6, 1)
+theme_override_font_sizes/font_size = 24
+text = "TIMELENS VR"
+horizontal_alignment = 1
+
+[node name="VRLine" type="Label" parent="XROrigin3D/XRCamera3D/VRHudPivot/SubViewport/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.98, 0.92, 1)
+theme_override_font_sizes/font_size = 22
+text = "A/T: Tour · B/N: Next · Stick: Walk · Trigger: Teleport"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ScreenMesh" type="MeshInstance3D" parent="XROrigin3D/XRCamera3D/VRHudPivot"]
+material_override = SubResource("StdMat_vrhud")
+mesh = SubResource("QuadMesh_vrhud")
+
+[node name="LeftController" type="XRController3D" parent="XROrigin3D"]
+tracker = &"left_hand"
+pose = &"aim"
+
+[node name="Mesh" type="MeshInstance3D" parent="XROrigin3D/LeftController"]
+mesh = SubResource("BoxMesh_ctrl")
+surface_material_override/0 = SubResource("StdMat_ctrl")
+
+[node name="RightController" type="XRController3D" parent="XROrigin3D"]
+tracker = &"right_hand"
+pose = &"aim"
+
+[node name="Mesh" type="MeshInstance3D" parent="XROrigin3D/RightController"]
+mesh = SubResource("BoxMesh_ctrl")
+surface_material_override/0 = SubResource("StdMat_ctrl")
+
+[node name="VRTeleporter" type="Node3D" parent="XROrigin3D/RightController"]
+script = ExtResource("2_tele")

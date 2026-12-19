@@ -1,0 +1,169 @@
+[gd_resource type="OpenXRActionMap" format=3]
+
+[sub_resource type="OpenXRAction" id="OpenXRAction_aim_pose"]
+name = "aim_pose"
+localized_name = "Aim Pose"
+action_type = 3
+
+[sub_resource type="OpenXRAction" id="OpenXRAction_grip_pose"]
+name = "grip_pose"
+localized_name = "Grip Pose"
+action_type = 3
+
+[sub_resource type="OpenXRAction" id="OpenXRAction_move"]
+name = "move"
+localized_name = "Move"
+action_type = 2
+
+[sub_resource type="OpenXRAction" id="OpenXRAction_turn"]
+name = "turn"
+localized_name = "Turn"
+action_type = 2
+
+[sub_resource type="OpenXRAction" id="OpenXRAction_sprint"]
+name = "sprint"
+localized_name = "Sprint"
+action_type = 0
+
+[sub_resource type="OpenXRAction" id="OpenXRAction_teleport"]
+name = "teleport"
+localized_name = "Teleport"
+action_type = 0
+
+[sub_resource type="OpenXRAction" id="OpenXRAction_toggle_tour"]
+name = "toggle_tour"
+localized_name = "Toggle Guided Tour"
+action_type = 0
+
+[sub_resource type="OpenXRAction" id="OpenXRAction_next_stop"]
+name = "next_stop"
+localized_name = "Next Tour Stop"
+action_type = 0
+
+[sub_resource type="OpenXRAction" id="OpenXRAction_toggle_orbit"]
+name = "toggle_orbit"
+localized_name = "Toggle Orbit View"
+action_type = 0
+
+[sub_resource type="OpenXRAction" id="OpenXRAction_mute_audio"]
+name = "mute_audio"
+localized_name = "Mute Audio"
+action_type = 0
+
+[sub_resource type="OpenXRAction" id="OpenXRAction_haptic"]
+name = "haptic"
+localized_name = "Haptic Pulse"
+action_type = 4
+
+[sub_resource type="OpenXRActionSet" id="OpenXRActionSet_timelens"]
+name = "timelens"
+localized_name = "TimeLens Controls"
+actions = [SubResource("OpenXRAction_aim_pose"), SubResource("OpenXRAction_grip_pose"), SubResource("OpenXRAction_move"), SubResource("OpenXRAction_turn"), SubResource("OpenXRAction_sprint"), SubResource("OpenXRAction_teleport"), SubResource("OpenXRAction_toggle_tour"), SubResource("OpenXRAction_next_stop"), SubResource("OpenXRAction_toggle_orbit"), SubResource("OpenXRAction_mute_audio"), SubResource("OpenXRAction_haptic")]
+
+[sub_resource type="OpenXRIPBinding" id="Binding_oculus_1"]
+action = SubResource("OpenXRAction_aim_pose")
+binding_path = "/user/hand/left/input/aim/pose"
+
+[sub_resource type="OpenXRIPBinding" id="Binding_oculus_2"]
+action = SubResource("OpenXRAction_aim_pose")
+binding_path = "/user/hand/right/input/aim/pose"
+
+[sub_resource type="OpenXRIPBinding" id="Binding_oculus_3"]
+action = SubResource("OpenXRAction_grip_pose")
+binding_path = "/user/hand/left/input/grip/pose"
+
+[sub_resource type="OpenXRIPBinding" id="Binding_oculus_4"]
+action = SubResource("OpenXRAction_grip_pose")
+binding_path = "/user/hand/right/input/grip/pose"
+
+[sub_resource type="OpenXRIPBinding" id="Binding_oculus_5"]
+action = SubResource("OpenXRAction_move")
+binding_path = "/user/hand/left/input/thumbstick"
+
+[sub_resource type="OpenXRIPBinding" id="Binding_oculus_6"]
+action = SubResource("OpenXRAction_turn")
+binding_path = "/user/hand/right/input/thumbstick"
+
+[sub_resource type="OpenXRIPBinding" id="Binding_oculus_7"]
+action = SubResource("OpenXRAction_sprint")
+binding_path = "/user/hand/left/input/squeeze/click"
+
+[sub_resource type="OpenXRIPBinding" id="Binding_oculus_8"]
+action = SubResource("OpenXRAction_teleport")
+binding_path = "/user/hand/right/input/trigger/click"
+
+[sub_resource type="OpenXRIPBinding" id="Binding_oculus_9"]
+action = SubResource("OpenXRAction_toggle_tour")
+binding_path = "/user/hand/right/input/a/click"
+
+[sub_resource type="OpenXRIPBinding" id="Binding_oculus_10"]
+action = SubResource("OpenXRAction_next_stop")
+binding_path = "/user/hand/right/input/b/click"
+
+[sub_resource type="OpenXRIPBinding" id="Binding_oculus_11"]
+action = SubResource("OpenXRAction_toggle_orbit")
+binding_path = "/user/hand/left/input/x/click"
+
+[sub_resource type="OpenXRIPBinding" id="Binding_oculus_12"]
+action = SubResource("OpenXRAction_mute_audio")
+binding_path = "/user/hand/left/input/y/click"
+
+[sub_resource type="OpenXRIPBinding" id="Binding_oculus_13"]
+action = SubResource("OpenXRAction_haptic")
+binding_path = "/user/hand/left/output/haptic"
+
+[sub_resource type="OpenXRIPBinding" id="Binding_oculus_14"]
+action = SubResource("OpenXRAction_haptic")
+binding_path = "/user/hand/right/output/haptic"
+
+[sub_resource type="OpenXRInteractionProfile" id="Profile_oculus"]
+interaction_profile_path = "/interaction_profiles/oculus/touch_controller"
+bindings = [SubResource("Binding_oculus_1"), SubResource("Binding_oculus_2"), SubResource("Binding_oculus_3"), SubResource("Binding_oculus_4"), SubResource("Binding_oculus_5"), SubResource("Binding_oculus_6"), SubResource("Binding_oculus_7"), SubResource("Binding_oculus_8"), SubResource("Binding_oculus_9"), SubResource("Binding_oculus_10"), SubResource("Binding_oculus_11"), SubResource("Binding_oculus_12"), SubResource("Binding_oculus_13"), SubResource("Binding_oculus_14")]
+
+[sub_resource type="OpenXRIPBinding" id="Binding_simple_1"]
+action = SubResource("OpenXRAction_aim_pose")
+binding_path = "/user/hand/left/input/aim/pose"
+
+[sub_resource type="OpenXRIPBinding" id="Binding_simple_2"]
+action = SubResource("OpenXRAction_aim_pose")
+binding_path = "/user/hand/right/input/aim/pose"
+
+[sub_resource type="OpenXRIPBinding" id="Binding_simple_3"]
+action = SubResource("OpenXRAction_grip_pose")
+binding_path = "/user/hand/left/input/grip/pose"
+
+[sub_resource type="OpenXRIPBinding" id="Binding_simple_4"]
+action = SubResource("OpenXRAction_grip_pose")
+binding_path = "/user/hand/right/input/grip/pose"
+
+[sub_resource type="OpenXRIPBinding" id="Binding_simple_5"]
+action = SubResource("OpenXRAction_teleport")
+binding_path = "/user/hand/right/input/select/click"
+
+[sub_resource type="OpenXRIPBinding" id="Binding_simple_6"]
+action = SubResource("OpenXRAction_toggle_tour")
+binding_path = "/user/hand/left/input/select/click"
+
+[sub_resource type="OpenXRIPBinding" id="Binding_simple_7"]
+action = SubResource("OpenXRAction_toggle_orbit")
+binding_path = "/user/hand/left/input/menu/click"
+
+[sub_resource type="OpenXRIPBinding" id="Binding_simple_8"]
+action = SubResource("OpenXRAction_next_stop")
+binding_path = "/user/hand/right/input/menu/click"
+
+[sub_resource type="OpenXRIPBinding" id="Binding_simple_9"]
+action = SubResource("OpenXRAction_haptic")
+binding_path = "/user/hand/left/output/haptic"
+
+[sub_resource type="OpenXRIPBinding" id="Binding_simple_10"]
+action = SubResource("OpenXRAction_haptic")
+binding_path = "/user/hand/right/output/haptic"
+
+[sub_resource type="OpenXRInteractionProfile" id="Profile_simple"]
+interaction_profile_path = "/interaction_profiles/khr/simple_controller"
+bindings = [SubResource("Binding_simple_1"), SubResource("Binding_simple_2"), SubResource("Binding_simple_3"), SubResource("Binding_simple_4"), SubResource("Binding_simple_5"), SubResource("Binding_simple_6"), SubResource("Binding_simple_7"), SubResource("Binding_simple_8"), SubResource("Binding_simple_9"), SubResource("Binding_simple_10")]
+
+[resource]
+action_sets = [SubResource("OpenXRActionSet_timelens")]
+interaction_profiles = [SubResource("Profile_oculus"), SubResource("Profile_simple")]

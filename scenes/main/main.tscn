@@ -1,0 +1,26 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/managers/world_manager.gd" id="1_world"]
+[ext_resource type="PackedScene" path="res://scenes/vr/player_rig.tscn" id="2_rig"]
+[ext_resource type="Script" path="res://scripts/utilities/backend_client.gd" id="3_backend"]
+[ext_resource type="Script" path="res://scripts/managers/tour_manager.gd" id="4_tour"]
+[ext_resource type="PackedScene" path="res://scenes/ui/desktop_hud.tscn" id="5_hud"]
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldManager" type="Node3D" parent="."]
+script = ExtResource("1_world")
+
+[node name="PlayerRig" parent="." instance=ExtResource("2_rig")]
+
+[node name="BackendClient" type="Node" parent="."]
+script = ExtResource("3_backend")
+
+[node name="TourManager" type="Node" parent="." node_paths=PackedStringArray("player_rig", "world_manager", "backend_client")]
+script = ExtResource("4_tour")
+player_rig = NodePath("../PlayerRig")
+world_manager = NodePath("../WorldManager")
+backend_client = NodePath("../BackendClient")
+
+[node name="DesktopHUD" parent="." node_paths=PackedStringArray("tour_manager") instance=ExtResource("5_hud")]
+tour_manager = NodePath("../TourManager")
